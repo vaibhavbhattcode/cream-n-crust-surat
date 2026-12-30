@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cream N Crust — The Pastry Shop, Surat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — Bright Editorial Patisserie (L'Opéra / Magnolia)
+       Zero gradients, zero glow blobs, crisp hairline rules, real photography
+       ============================================================ */
+    :root {
+      --bg: #FFFFFF;
+      --tint: #F7F7F4;
+      --tint-sage: #F2F5F2;
+      --ink: #1B241F;
+      --ink-2: #525B55;
+      --ink-3: #838B85;
+      --accent: #8B2F40;      /* restrained berry */
+      --accent-dark: #6E2230;
+      --forest: #1E3328;      /* heritage green */
+      --veg: #2B6C3E;
+      --wa: #1A8B4B;
+      --line: #E5E7E3;
+      --line-dark: #CFD3CD;
+      --r: 12px;
+      --r-lg: 20px;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Zero horizontal overflow on grid items */
+    .hero-grid > *, .split-grid > *, .menu-grid > *, .outlets-grid > *, .heritage-grid > *, .foot-grid > * { min-width: 0; }
+
+    .container {
+      width: min(1200px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* ============================================================
+       TOP UTILITY LINE
+       ============================================================ */
+    .utility {
+      background: var(--forest);
+      color: #F3F5F2;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      padding: 8px 16px;
+      letter-spacing: 0.01em;
+    }
+    .utility strong { font-weight: 600; color: #FFFFFF; }
+
+    /* ============================================================
+       HEADER — Clean Classic Desktop + 2-Row App Header on Mobile
+       ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 68px;
+    }
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .wordmark-main {
+      font-family: var(--serif);
+      font-size: 25px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .wordmark-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .nav-links a { transition: color 0.15s; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .outlet-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: var(--bg);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .outlet-select-wrap svg { color: var(--accent); flex-shrink: 0; }
+    .outlet-select-wrap select {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .bag-trigger:hover { background: var(--accent); }
+    .bag-qty {
+      background: #FFFFFF;
+      color: var(--ink);
+      min-width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    /* Mobile 2nd Header Row (Zero overlap even at 320px) */
+    .mobile-outlet-row {
+      display: none;
+      border-top: 1px solid var(--line);
+      padding: 8px 0;
+      background: var(--tint);
+    }
+    .mobile-outlet-inner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .mobile-outlet-inner svg { color: var(--accent); flex-shrink: 0; }
+    .mobile-outlet-inner span { font-weight: 600; flex-shrink: 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .mobile-outlet-inner select {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+
+    /* ============================================================
+       HERO — Clean Magazine Split (Real Daylight Photo)
+       ============================================================ */
+    .hero {
+      background: var(--tint);
+      border-bottom: 1px solid var(--line);
+      padding: 48px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 460px;
+      margin: 0 0 30px;
+      line-height: 1.6;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: var(--accent); }
+    .btn-line { background: transparent; color: var(--ink); border-color: var(--line-dark); }
+    .btn-line:hover { border-color: var(--ink); }
+    .btn-wa { background: var(--wa); color: #FFFFFF; }
+    .btn-wa:hover { background: #14713C; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-dark);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .hero-meta strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.4;
+      background: #ECEEE9;
+      border: 1px solid var(--line);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .hero-caption strong { color: var(--ink); font-weight: 600; }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    section { padding: 72px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--ink);
+    }
+    .sec-sub {
+      color: var(--ink-2);
+      font-size: 14.5px;
+      max-width: 400px;
+      margin: 0;
+    }
+
+    /* ============================================================
+       SIGNATURE SPOTLIGHT (Pie Pastries Editorial Band)
+       ============================================================ */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .photo-box {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--tint);
+      border: 1px solid var(--line);
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 26px;
+      border-top: 1px solid var(--line);
+    }
+    .feature-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+    }
+    .feature-list li span { color: var(--ink-2); font-size: 13px; display: block; margin-top: 2px; }
+    .feature-list li strong { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    /* ============================================================
+       MENU GRID
+       ============================================================ */
+    .menu-section { background: var(--tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .tab {
+      background: transparent;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-2);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab:hover { border-color: var(--ink); color: var(--ink); }
+    .tab.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s;
+    }
+    .card:hover { border-color: var(--line-dark); }
+    .card-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #EFEFEB;
+      position: relative;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .card:hover .card-img img { transform: scale(1.03); }
+    .veg-mark {
+      position: absolute;
+      top: 12px; left: 12px;
+      width: 18px; height: 18px;
+      background: rgba(255,255,255,0.95);
+      border: 1.5px solid var(--veg);
+      border-radius: 3px;
+      display: grid;
+      place-items: center;
+    }
+    .veg-mark::after {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--veg);
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-cat { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 5px; }
+    .card-body h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 21px; font-weight: 400; line-height: 1.2; color: var(--ink); }
+    .card-body p { margin: 0 0 18px; font-size: 13.2px; color: var(--ink-2); flex: 1; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .price { font-size: 16.5px; font-weight: 700; color: var(--ink); }
+    .price small { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-3); }
+    .btn-add {
+      background: transparent;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-add:hover { background: var(--ink); color: #FFFFFF; }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .stepper button {
+      width: 26px; height: 26px;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    .stepper button:hover { background: rgba(255,255,255,0.16); }
+    .stepper span { min-width: 24px; text-align: center; font-size: 12.5px; font-weight: 600; }
+
+    /* ============================================================
+       CUSTOM CAKE ORDER FORM (Clean Classic Editorial Form)
+       ============================================================ */
+    .form-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 28px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line-dark);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); }
+    .est-strip {
+      margin: 18px 0;
+      padding: 14px 16px;
+      background: var(--tint-sage);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .est-strip small { color: var(--ink-2); font-size: 12px; display: block; }
+    .est-strip strong { font-family: var(--serif); font-size: 28px; font-weight: 400; color: var(--forest); }
+
+    /* ============================================================
+       HERITAGE STRIP (Tex Palazzo Hospitality)
+       ============================================================ */
+    .heritage {
+      background: var(--forest);
+      color: #F2F4F1;
+      padding: 56px 0;
+    }
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .heritage h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 400;
+      margin: 0 0 12px;
+      color: #FFFFFF;
+    }
+    .heritage p { margin: 0; color: rgba(242,244,241,0.78); font-size: 15px; max-width: 560px; }
+    .heritage-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      border-left: 1px solid rgba(255,255,255,0.18);
+      padding-left: 32px;
+    }
+    .heritage-facts strong { display: block; font-family: var(--serif); font-size: 28px; font-weight: 400; color: #FFFFFF; }
+    .heritage-facts span { font-size: 12px; color: rgba(242,244,241,0.7); }
+
+    /* ============================================================
+       OUTLETS DIRECTORY
+       ============================================================ */
+    .outlets-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .outlet-item {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 18px 16px;
+      text-align: left;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .outlet-item:hover { border-color: var(--ink-2); }
+    .outlet-item.active { border-color: var(--ink); background: var(--tint); }
+    .outlet-item strong { display: block; font-family: var(--serif); font-size: 19px; font-weight: 400; margin-bottom: 5px; }
+    .outlet-item p { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+    .outlet-item small { font-size: 11.5px; color: var(--accent); font-weight: 600; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--tint);
+      border-top: 1px solid var(--line);
+      padding: 52px 0 28px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    footer h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 12px; color: var(--ink); }
+    footer p, footer li { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 20px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    /* ============================================================
+       BAG DRAWER & WHATSAPP PREVIEW MODAL
+       ============================================================ */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(27,36,31,0.42);
+      z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%);
+      background: var(--bg); z-index: 210; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1);
+      border-left: 1px solid var(--line);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h3 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 400; }
+    .x-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-dark); background: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; color: var(--ink); }
+    .drawer-body { padding: 18px 22px; overflow-y: auto; flex: 1; }
+    .bag-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .bag-item strong { display: block; font-size: 14px; font-weight: 600; }
+    .bag-item small { font-size: 12px; color: var(--ink-2); }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin: 16px 0 12px; }
+    .mode-switch button { border: none; background: transparent; padding: 7px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+    .mode-switch button.active { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .drawer-foot { padding: 16px 22px 22px; border-top: 1px solid var(--line); }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 250; display: grid; place-items: center;
+      padding: 16px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .modal.open { opacity: 1; pointer-events: auto; }
+    .modal-box { background: #ECE5DD; width: min(440px, 100%); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.22); }
+    .modal-head { background: #075E54; color: #FFFFFF; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .wa-msg { margin: 16px; background: #DCF8C6; padding: 13px 15px; border-radius: 12px 4px 12px 12px; font-size: 13px; white-space: pre-wrap; max-height: 280px; overflow-y: auto; color: #1A1A1A; }
+    .modal-foot { padding: 0 16px 16px; display: flex; gap: 8px; }
+    .modal-foot .btn { flex: 1; padding: 11px 14px; font-size: 13px; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--ink); color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE — Tablet & All Mobile Widths (320px–1024px)
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .outlets-grid { grid-template-columns: repeat(3, 1fr); }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .split-grid, .heritage-grid { grid-template-columns: 1fr; gap: 32px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .heritage-facts { border-left: none; border-top: 1px solid rgba(255,255,255,0.18); padding-left: 0; padding-top: 24px; }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 28px); }
+      .utility { font-size: 11px; padding: 7px 10px; }
+      .nav { height: 58px; gap: 10px; }
+      .wordmark-main { font-size: 22px; }
+      .wordmark-sub { display: none; }
+      .desktop-only { display: none !important; }
+      .mobile-outlet-row { display: block; }
+      .bag-trigger { padding: 8px 13px; font-size: 12.5px; }
+      .hero { padding: 26px 0 34px; }
+      .hero h1 { font-size: clamp(2.15rem, 9.2vw, 2.75rem); }
+      .hero-desc { font-size: 14.5px; margin-bottom: 22px; }
+      .btn-row .btn { width: 100%; }
+      .hero-meta { gap: 18px; }
+      .hero-meta strong { font-size: 15px; }
+      .hero-caption { flex-direction: column; align-items: flex-start; gap: 3px; }
+      section { padding: 48px 0; }
+      .sec-head { margin-bottom: 22px; padding-bottom: 14px; }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; padding-inline: 14px; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { flex-shrink: 0; padding: 7px 15px; font-size: 12.5px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 14px; }
+      .form-panel { padding: 20px 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .outlets-grid { display: flex; overflow-x: auto; scrollbar-width: none; gap: 10px; margin-inline: -14px; padding-inline: 14px; }
+      .outlets-grid::-webkit-scrollbar { display: none; }
+      .outlet-item { min-width: 210px; flex-shrink: 0; }
+      .foot-grid { grid-template-columns: 1fr; gap: 24px; }
+      .modal-foot { flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .wordmark-main { font-size: 20px; }
+      .bag-trigger > span:not(.bag-qty) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="utility">
+    <strong>Cream N Crust, Surat</strong> · Fresh daily bakes across Piplod, Vesu, Adajan, Pal &amp; Parle Point — Order direct on WhatsApp
+  </div>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="wordmark">
+        <span class="wordmark-main">Cream N Crust</span>
+        <span class="wordmark-sub">The Pastry Shop · Surat</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#signatures">Signatures</a>
+        <a href="#menu">Menu</a>
+        <a href="#custom-cakes">Custom Cakes</a>
+        <a href="#outlets">Outlets</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="outlet-select-wrap desktop-only">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="outletDesktop" aria-label="Select Surat outlet"></select>
+        </div>
+        <button class="bag-trigger" id="openBagBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span>
+          <span class="bag-qty" id="bagQty">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-outlet-row">
+      <div class="container mobile-outlet-inner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Outlet:</span>
+        <select id="outletMobile" aria-label="Select Surat outlet on mobile"></select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">Surat’s Pioneer Pastry Shop</div>
+        <h1>Classic cakes &amp; <em>pie pastries</em>, made light every morning.</h1>
+        <p class="hero-desc">
+          Part of the Tex Palazzo hospitality family. Known across Surat for real-fruit cream cakes, crisp Nutella &amp; Black Forest pie pastries, and consistent bakery quality.
+        </p>
+        <div class="btn-row">
+          <a href="#menu" class="btn btn-dark">Browse Full Menu</a>
+          <a href="#custom-cakes" class="btn btn-line">Order Custom Cake</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>5 Outlets</strong>Across Surat</div>
+          <div><strong>100% Veg</strong>Fresh cream &amp; real fruit</div>
+          <div><strong id="heroOutletMeta">Vesu Outlet</strong>Open till 10:30 PM</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-media">
+          <img src="assets/cnc-hero-fruitcake.jpg" alt="Fresh mix fruit whipped cream cake by Cream N Crust Surat" />
+        </div>
+        <div class="hero-caption">
+          <span><strong>Fresh Mix Fruit Cake</strong> — Real seasonal fruit &amp; light cream</span>
+          <span>Same-day pickup</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Pie Pastries Editorial Section -->
+  <section id="signatures">
+    <div class="container split-grid">
+      <div class="photo-box">
+        <img src="assets/cnc-pie-pastries.jpg" alt="Nutella, Black Forest and Strawberry pie pastries" />
+      </div>
+      <div>
+        <div class="kicker">House Signature</div>
+        <h2 class="sec-title">The Pie Pastries Surat Grew Up Loving</h2>
+        <p style="color:var(--ink-2);margin:14px 0 0;">
+          Crisp baked pastry shells filled with rich ganache, cherries, or fresh berry glaze — crafted fresh every day at our central patisserie kitchen.
+        </p>
+        <ul class="feature-list">
+          <li>
+            <div>Nutella Pie Pastry <span>Rich hazelnut chocolate filling in a crisp shell</span></div>
+            <strong>₹110</strong>
+          </li>
+          <li>
+            <div>Black Forest Pie Pastry <span>Light whipped cream &amp; dark cherry compote</span></div>
+            <strong>₹95</strong>
+          </li>
+          <li>
+            <div>Strawberry Pie Pastry <span>Fresh strawberry glaze over airy vanilla sponge</span></div>
+            <strong>₹90</strong>
+          </li>
+        </ul>
+        <button class="btn btn-dark" type="button" onclick="addPastryTrio()">Add Tasting Trio (₹295)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Menu -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Daily Patisserie Menu</div>
+          <h2 class="sec-title">Cakes, Pastries &amp; Desserts</h2>
+        </div>
+        <p class="sec-sub">Add items directly to your bag and send your pickup or delivery request straight to your nearest outlet on WhatsApp.</p>
+      </div>
+      <div class="tabs" id="catTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Custom Cake Order -->
+  <section id="custom-cakes">
+    <div class="container split-grid">
+      <div>
+        <div class="kicker">Made to Order</div>
+        <h2 class="sec-title" style="margin-bottom:14px;">Custom Celebration Cakes</h2>
+        <p style="color:var(--ink-2);margin:0 0 24px;">
+          From intimate birthdays to wedding anniversaries and hotel-grade corporate events — pick your flavour, weight, and pickup slot below for a direct WhatsApp confirmation.
+        </p>
+        <div class="photo-box">
+          <img src="assets/cnc-pineapple-cake.jpg" alt="Classic fresh pineapple cream cake" />
+        </div>
+      </div>
+
+      <div class="form-panel">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cOcc">Occasion</label>
+            <select id="cOcc">
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Corporate Event</option>
+              <option>Baby Shower</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cWeight">Weight (Eggless)</label>
+            <select id="cWeight">
+              <option value="0.55">0.5 kg</option>
+              <option value="1" selected>1.0 kg</option>
+              <option value="1.5">1.5 kg</option>
+              <option value="1.95">2.0 kg</option>
+              <option value="2.85">3.0 kg</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="cFlavour">Flavour</label>
+            <select id="cFlavour">
+              <option value="950">Classic Black Forest (₹950/kg)</option>
+              <option value="900">Fresh Pineapple Real Fruit (₹900/kg)</option>
+              <option value="1100" selected>Fresh Mix Fruit Cream (₹1,100/kg)</option>
+              <option value="1250">Chocolate Royal Truffle (₹1,250/kg)</option>
+              <option value="1350">Nutella Crunch (₹1,350/kg)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cDate">Pickup Date</label>
+            <input type="date" id="cDate" />
+          </div>
+          <div class="field">
+            <label for="cSlot">Time Slot</label>
+            <select id="cSlot">
+              <option>11:00 AM – 1:30 PM</option>
+              <option>2:00 PM – 5:00 PM</option>
+              <option selected>5:00 PM – 8:30 PM</option>
+              <option>8:30 PM – 10:00 PM</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="cMsg">Message on Cake (Optional)</label>
+            <input type="text" id="cMsg" maxlength="45" placeholder="e.g. Happy Birthday Ananya" />
+          </div>
+        </div>
+
+        <div class="est-strip">
+          <div>
+            <small>Estimated Price · Direct Bakery Rate</small>
+            <small id="cOutletNote" style="color:var(--forest);font-weight:600;">Pickup from Vesu</small>
+          </div>
+          <strong id="cPrice">₹1,100</strong>
+        </div>
+
+        <button class="btn btn-wa" style="width:100%;" id="customOrderBtn" type="button">Request Cake on WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Band -->
+  <div class="heritage">
+    <div class="container heritage-grid">
+      <div>
+        <div class="kicker" style="color:#C8D7CB;">Hospitality Heritage</div>
+        <h2>Backed by the Tex Palazzo Group</h2>
+        <p>
+          For decades, Surat families and corporate hosts have trusted Cream N Crust for consistent hygiene, balanced sweetness, and light fresh-cream textures across everyday stops and grand celebrations.
+        </p>
+      </div>
+      <div class="heritage-facts">
+        <div><strong>5+</strong><span>Surat high-street &amp; mall counters</span></div>
+        <div><strong>4.1★</strong><span>Rated across Swiggy &amp; Zomato</span></div>
+        <div><strong>100%</strong><span>Pure vegetarian bakery</span></div>
+        <div><strong>Daily</strong><span>Fresh batches morning &amp; evening</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outlets -->
+  <section id="outlets">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Visit Us</div>
+          <h2 class="sec-title">Our Surat Outlets</h2>
+        </div>
+        <p class="sec-sub">Select an outlet below to route your bag &amp; custom cake orders directly to that counter.</p>
+      </div>
+      <div class="outlets-grid" id="outletsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <div class="wordmark-main" style="font-size:23px;margin-bottom:8px;">Cream N Crust</div>
+          <p>The Pastry Shop — Surat’s trusted destination for pie pastries, fresh-fruit cakes, brownies, and celebratory desserts.</p>
+        </div>
+        <div>
+          <h4>Popular Locations</h4>
+          <ul>
+            <li>Piplod · Swastik House, Dumas Rd</li>
+            <li>Vesu Main Road</li>
+            <li>Adajan &amp; Pal · Parle Point</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Direct Contact</h4>
+          <ul>
+            <li>Vesu: +91 74051 16666</li>
+            <li>Piplod: +91 90813 51651</li>
+            <li>Email: info@creamncrust.com</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <ul>
+            <li>Open Daily: 10:00 AM – 10:30 PM</li>
+            <li>Same-day celebration cakes</li>
+            <li>Bulk &amp; corporate catering</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Cream N Crust, Surat. All rights reserved.</span>
+        <span>Website Concept · Vaibhav Bhatt</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bag Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="bagDrawer">
+    <div class="drawer-head">
+      <h3>Your Order Bag</h3>
+      <button class="x-btn" id="closeBagBtn" type="button">&times;</button>
+    </div>
+    <div class="drawer-body" id="bagBody"></div>
+    <div class="drawer-foot" id="bagFoot"></div>
+  </aside>
+
+  <!-- WhatsApp Message Modal -->
+  <div class="modal" id="waModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <strong style="display:block;font-size:14px;">Cream N Crust · WhatsApp Order</strong>
+          <small id="waPhoneLbl" style="opacity:.8;">+91 74051 16666</small>
+        </div>
+        <button class="x-btn" id="closeModalBtn" type="button" style="background:rgba(255,255,255,0.16);color:#fff;border:none;">&times;</button>
+      </div>
+      <div class="wa-msg" id="waText"></div>
+      <div class="modal-foot">
+        <button class="btn btn-line" id="copyBtn" type="button">Copy Message</button>
+        <a class="btn btn-wa" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to bag</div>
+
+  <script>
+    const OUTLETS = [
+      { id: "vesu", name: "Vesu", addr: "Vesu Main Road, Surat", phone: "+91 74051 16666", wa: "917405116666", hours: "10:00 AM – 10:30 PM" },
+      { id: "piplod", name: "Piplod (Dumas Rd)", addr: "Swastik House, Kargil Chowk, Piplod", phone: "+91 90813 51651", wa: "919081351651", hours: "10:00 AM – 10:30 PM" },
+      { id: "adajan", name: "Adajan", addr: "Honey Park / Adajan Road, Surat", phone: "+91 74051 16666", wa: "917405116666", hours: "10:00 AM – 10:30 PM" },
+      { id: "pal", name: "Pal", addr: "Pal Gam, West Surat", phone: "+91 74051 16666", wa: "917405116666", hours: "10:00 AM – 10:30 PM" },
+      { id: "parle", name: "Parle Point", addr: "Near Parle Point Circle, Surat", phone: "+91 93279 75750", wa: "919327975750", hours: "10:00 AM – 10:30 PM" },
+    ];
+
+    const MENU = [
+      { id: 1, cat: "Pie Pastries", name: "Nutella Pie Pastry", unit: "1 Piece", price: 110, img: "assets/cnc-pie-pastries.jpg", desc: "Crisp butter shell filled generously with smooth hazelnut Nutella cream." },
+      { id: 2, cat: "Pie Pastries", name: "Black Forest Pie Pastry", unit: "1 Piece", price: 95, img: "assets/cnc-pie-pastries.jpg", desc: "Classic chocolate sponge, whipped cream & tart cherry filling in pastry crust." },
+      { id: 3, cat: "Pie Pastries", name: "Strawberry Pie Pastry", unit: "1 Piece", price: 90, img: "assets/cnc-pie-pastries.jpg", desc: "Glossy strawberry glaze over light cream and golden baked crust." },
+      { id: 4, cat: "Fresh Fruit Cakes", name: "Fresh Mix Fruit Cake", unit: "500 g · Eggless", price: 580, img: "assets/cnc-hero-fruitcake.jpg", desc: "Airy vanilla sponge loaded with real kiwi, strawberry & seasonal fruit." },
+      { id: 5, cat: "Fresh Fruit Cakes", name: "Classic Pineapple Cake", unit: "500 g · Eggless", price: 480, img: "assets/cnc-pineapple-cake.jpg", desc: "Real pineapple tidbits and light cream — balanced, never overly sweet." },
+      { id: 6, cat: "Celebration Cakes", name: "Chocolate Royal Cake", unit: "500 g · Eggless", price: 650, img: "assets/cnc-royal-chocolate.jpg", desc: "Deep glossy dark chocolate ganache layered with rich cocoa sponge." },
+      { id: 7, cat: "Brownies & Desserts", name: "Fudge Walnut Brownie", unit: "Box of 2", price: 190, img: "assets/cnc-royal-chocolate.jpg", desc: "Dense, crackle-top chocolate brownies studded with toasted walnuts." },
+      { id: 8, cat: "Fresh Fruit Cakes", name: "Mix Fruit Family Cake", unit: "1 kg · Eggless", price: 1100, img: "assets/cnc-hero-fruitcake.jpg", desc: "Our bestselling celebration centerpiece for birthdays & family dinners." },
+      { id: 9, cat: "Celebration Cakes", name: "Royal Chocolate Party Cake", unit: "1 kg · Eggless", price: 1250, img: "assets/cnc-royal-chocolate.jpg", desc: "Signature dark truffle cake finished for gifting & evening parties." },
+    ];
+
+    const state = {
+      outletId: "vesu",
+      cat: "All",
+      bag: { 1: 1, 4: 1 },
+      mode: "Pickup",
+      lastMsg: "",
+    };
+
+    const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const getOutlet = () => OUTLETS.find((o) => o.id === state.outletId);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 1700);
+    }
+
+    function renderOutlets() {
+      const opts = OUTLETS.map((o) => `<option value="${o.id}" ${o.id === state.outletId ? "selected" : ""}>${o.name}</option>`).join("");
+      document.getElementById("outletDesktop").innerHTML = opts;
+      document.getElementById("outletMobile").innerHTML = opts;
+      document.getElementById("outletsGrid").innerHTML = OUTLETS.map((o) => `
+        <button type="button" class="outlet-item ${o.id === state.outletId ? "active" : ""}" onclick="setOutlet('${o.id}')">
+          <strong>${o.name}</strong>
+          <p>${o.addr}</p>
+          <small>${o.phone}</small>
+        </button>
+      `).join("");
+      document.getElementById("heroOutletMeta").textContent = `${getOutlet().name} Outlet`;
+      document.getElementById("cOutletNote").textContent = `Pickup from ${getOutlet().name}`;
+    }
+
+    function setOutlet(id) {
+      state.outletId = id;
+      renderOutlets();
+      renderBag();
+      showToast(`Selected ${getOutlet().name} outlet`);
+    }
+    document.getElementById("outletDesktop").addEventListener("change", (e) => setOutlet(e.target.value));
+    document.getElementById("outletMobile").addEventListener("change", (e) => setOutlet(e.target.value));
+
+    function renderMenu() {
+      const cats = ["All", ...new Set(MENU.map((m) => m.cat))];
+      document.getElementById("catTabs").innerHTML = cats
+        .map((c) => `<button type="button" class="tab ${c === state.cat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`).join("");
+      const items = state.cat === "All" ? MENU : MENU.filter((m) => m.cat === state.cat);
+      document.getElementById("menuGrid").innerHTML = items.map((m) => {
+        const q = state.bag[m.id] || 0;
+        return `
+          <article class="card">
+            <div class="card-img">
+              <img src="${m.img}" alt="${m.name}" loading="lazy" />
+              <span class="veg-mark" title="100% Vegetarian"></span>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${m.cat}</div>
+              <h3>${m.name}</h3>
+              <p>${m.desc}</p>
+              <div class="card-foot">
+                <div class="price">${inr(m.price)}<small>${m.unit}</small></div>
+                ${q === 0
+                  ? `<button type="button" class="btn-add" onclick="chg(${m.id}, 1)">Add</button>`
+                  : `<div class="stepper"><button type="button" onclick="chg(${m.id}, -1)">−</button><span>${q}</span><button type="button" onclick="chg(${m.id}, 1)">+</button></div>`}
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+    function setCat(c) { state.cat = c; renderMenu(); }
+    function chg(id, d) {
+      const next = (state.bag[id] || 0) + d;
+      if (next <= 0) delete state.bag[id]; else state.bag[id] = next;
+      renderMenu(); renderBag();
+      if (d > 0 && next === 1) showToast("Added to bag");
+    }
+    function addPastryTrio() {
+      state.bag[1] = (state.bag[1] || 0) + 1;
+      state.bag[2] = (state.bag[2] || 0) + 1;
+      state.bag[3] = (state.bag[3] || 0) + 1;
+      renderMenu(); renderBag();
+      showToast("Added Pie Pastry Trio to bag");
+      openBag();
+    }
+
+    function renderBag() {
+      const entries = Object.entries(state.bag);
+      const count = entries.reduce((s, [, q]) => s + q, 0);
+      document.getElementById("bagQty").textContent = count;
+      const body = document.getElementById("bagBody");
+      const foot = document.getElementById("bagFoot");
+
+      if (!entries.length) {
+        body.innerHTML = `<p style="text-align:center;color:var(--ink-2);padding:40px 10px;">Your bag is currently empty.</p>`;
+        foot.innerHTML = `<button class="btn btn-dark" style="width:100%;" onclick="closeBag()">Browse Menu</button>`;
+        return;
+      }
+
+      let total = 0;
+      const rows = entries.map(([id, q]) => {
+        const m = MENU.find((x) => x.id === Number(id));
+        total += m.price * q;
+        return `<div class="bag-item"><div><strong>${m.name}</strong><small>${inr(m.price)} × ${q} = ${inr(m.price * q)}</small></div><div class="stepper"><button type="button" onclick="chg(${m.id},-1)">−</button><span>${q}</span><button type="button" onclick="chg(${m.id},1)">+</button></div></div>`;
+      }).join("");
+
+      body.innerHTML = `
+        <div style="font-size:12.5px;color:var(--ink-2);background:var(--tint);padding:9px 12px;border-radius:8px;margin-bottom:8px;">
+          Outlet: <strong style="color:var(--ink);">${getOutlet().name}</strong>
+        </div>
+        ${rows}
+        <div class="mode-switch">
+          <button type="button" class="${state.mode === "Pickup" ? "active" : ""}" onclick="state.mode='Pickup';renderBag()">Store Pickup</button>
+          <button type="button" class="${state.mode === "Delivery" ? "active" : ""}" onclick="state.mode='Delivery';renderBag()">Local Delivery</button>
+        </div>
+        <div class="field"><label>Your Name</label><input type="text" placeholder="Enter your name" value="${window._cn || ""}" oninput="window._cn=this.value" /></div>
+      `;
+      foot.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+          <span style="font-size:13.5px;color:var(--ink-2);">Total (${count} items)</span>
+          <strong style="font-family:var(--serif);font-size:26px;font-weight:400;">${inr(total)}</strong>
+        </div>
+        <button class="btn btn-wa" style="width:100%;" type="button" onclick="sendBagWa(${total})">Order via WhatsApp</button>
+      `;
+    }
+
+    function sendBagWa(total) {
+      closeBag();
+      const lines = Object.entries(state.bag).map(([id, q]) => {
+        const m = MENU.find((x) => x.id === Number(id));
+        return `• ${m.name} × ${q} — ${inr(m.price * q)}`;
+      }).join("\n");
+      const name = (window._cn || "Customer").trim();
+      openModal(`Hello Cream N Crust (${getOutlet().name}),\nI would like to place a ${state.mode.toLowerCase()} order:\n\n${lines}\n\nTotal: ${inr(total)}\nName: ${name}\n\nPlease confirm availability. Thank you.`);
+    }
+
+    const openBag = () => { document.getElementById("bagDrawer").classList.add("open"); document.getElementById("overlay").classList.add("open"); };
+    const closeBag = () => { document.getElementById("bagDrawer").classList.remove("open"); document.getElementById("overlay").classList.remove("open"); };
+    document.getElementById("openBagBtn").addEventListener("click", openBag);
+    document.getElementById("closeBagBtn").addEventListener("click", closeBag);
+    document.getElementById("overlay").addEventListener("click", () => { closeBag(); closeModal(); });
+
+    // Custom cake estimator
+    function calcCake() {
+      const rate = Number(document.getElementById("cFlavour").value);
+      const mult = Number(document.getElementById("cWeight").value);
+      const price = Math.round((rate * mult) / 10) * 10;
+      document.getElementById("cPrice").textContent = inr(price);
+      return price;
+    }
+    ["cFlavour", "cWeight"].forEach((id) => document.getElementById(id).addEventListener("change", calcCake));
+    document.getElementById("cDate").value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+
+    document.getElementById("customOrderBtn").addEventListener("click", () => {
+      const occ = document.getElementById("cOcc").value;
+      const flavSel = document.getElementById("cFlavour");
+      const flav = flavSel.options[flavSel.selectedIndex].text.split(" (")[0];
+      const wtSel = document.getElementById("cWeight");
+      const wt = wtSel.options[wtSel.selectedIndex].text;
+      const date = document.getElementById("cDate").value;
+      const slot = document.getElementById("cSlot").value;
+      const msg = document.getElementById("cMsg").value.trim() || "None";
+      const price = calcCake();
+      openModal(`Hello Cream N Crust (${getOutlet().name}),\nI'd like to inquire for a custom eggless cake:\n\n• Occasion: ${occ}\n• Flavour: ${flav}\n• Weight: ${wt}\n• Pickup: ${date} (${slot})\n• Cake Message: ${msg}\n• Estimated Price: ${inr(price)}\n\nPlease confirm availability. Thank you.`);
+    });
+
+    function openModal(txt) {
+      state.lastMsg = txt;
+      document.getElementById("waPhoneLbl").textContent = getOutlet().phone;
+      document.getElementById("waText").textContent = txt;
+      document.getElementById("waLink").href = `https://wa.me/${getOutlet().wa}?text=${encodeURIComponent(txt)}`;
+      document.getElementById("waModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("waModal").classList.remove("open");
+      if (!document.getElementById("bagDrawer").classList.contains("open")) document.getElementById("overlay").classList.remove("open");
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("copyBtn").addEventListener("click", () => navigator.clipboard.writeText(state.lastMsg).then(() => showToast("Message copied")));
+
+    renderOutlets(); renderMenu(); renderBag(); calcCake();
+  </script>
+</body>
+</html>
